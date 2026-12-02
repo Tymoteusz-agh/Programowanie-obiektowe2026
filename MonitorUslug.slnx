@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/MonitorUslug/MonitorUslug.csproj" />
+  <Project Path="tests/MonitorUslug.Testy/MonitorUslug.Testy.csproj" />
+</Solution>

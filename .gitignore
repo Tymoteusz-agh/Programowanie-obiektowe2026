@@ -1,0 +1,14 @@
+# Wyniki kompilacji
+bin/
+obj/
+*.user
+.vs/
+.vscode/
+.idea/
+TestResults/
+
+# Dane zapisywane przez monitor (historia, wysłane powiadomienia)
+dane/
+
+# Sekrety: tajny temat ntfy
+.env

@@ -1,0 +1,18 @@
+// Lista pilnowanych usług. Typ: http, ping, tcp albo minecraft (minecraft = sprawdzenie portu).
+// Ostatni wpis to celowa awaria: na porcie 18197 nikt nie słucha.
+[
+  { "id": "example-com", "nazwa": "example.com", "grupa": "Strony", "typ": "http",
+    "adres": "https://example.com/", "coIleSekund": 30, "limitCzasuMs": 5000, "progWolnejMs": 2000, "ponowienia": 1 },
+
+  { "id": "panel", "nazwa": "Ten panel (port 18121)", "grupa": "Strony", "typ": "tcp",
+    "adres": "127.0.0.1", "port": 18121, "coIleSekund": 15, "limitCzasuMs": 2000 },
+
+  { "id": "localhost-ping", "nazwa": "Ping localhost", "grupa": "Infrastruktura", "typ": "ping",
+    "adres": "127.0.0.1", "coIleSekund": 15, "limitCzasuMs": 2000 },
+
+  { "id": "minecraft-hypixel", "nazwa": "Serwer Minecraft (mc.hypixel.net)", "grupa": "Gry", "typ": "minecraft",
+    "adres": "mc.hypixel.net", "port": 25565, "coIleSekund": 60, "limitCzasuMs": 5000, "ponowienia": 1 },
+
+  { "id": "zamkniety-port", "nazwa": "Zamknięty port (celowa awaria)", "grupa": "Infrastruktura", "typ": "tcp",
+    "adres": "127.0.0.1", "port": 18197, "coIleSekund": 20, "limitCzasuMs": 2000 }
+]

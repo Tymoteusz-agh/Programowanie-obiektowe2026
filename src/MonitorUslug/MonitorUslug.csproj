@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <!-- Projekt nie używa LINQ: wszystko robimy zwykłymi pętlami. -->
+  <ItemGroup>
+    <Using Remove="System.Linq" />
+  </ItemGroup>
+
+  <!-- Lista usług jest kopiowana obok programu, żeby testy mogły ją wczytać. -->
+  <ItemGroup>
+    <None Update="uslugi.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

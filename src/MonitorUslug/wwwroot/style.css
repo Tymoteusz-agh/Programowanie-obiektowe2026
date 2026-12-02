@@ -1,0 +1,67 @@
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f5f7;
+  color: #222;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#blad {
+  background: #d32f2f;
+  color: white;
+  padding: 10px;
+  border-radius: 4px;
+}
+
+#kafelki {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.kafel {
+  background: white;
+  padding: 12px;
+  border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.kafel h3, .kafel p {
+  margin: 4px 0;
+}
+
+.szare {
+  color: #777;
+  font-size: 13px;
+}
+
+/* znaczek stanu, kolor zależy od klasy */
+.stan {
+  color: white;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.Dziala { background: #2e7d32; }
+.Wolna { background: #ef6c00; }
+.Awaria { background: #d32f2f; }
+.Nieznany { background: #888; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+}
+
+th, td {
+  text-align: left;
+  padding: 6px 10px;
+  border-bottom: 1px solid #ddd;
+}
