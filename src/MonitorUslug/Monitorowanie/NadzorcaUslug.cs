@@ -40,7 +40,7 @@ public class NadzorcaUslug
 
         usluga.Stan = stan;
         usluga.Opis = opis;
-        usluga.OstatnieSprawdzenie = teraz;
+        usluga.OstatnieSprawdzenie = terazUtc;
         usluga.CzasOdpowiedziMs = wynik.CzasMs;
 
         // 2. Zapis do historii

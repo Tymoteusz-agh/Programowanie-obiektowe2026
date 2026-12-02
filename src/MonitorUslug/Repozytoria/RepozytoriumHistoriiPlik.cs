@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Text.Json;
 using MonitorUslug.Model;
 
@@ -42,10 +43,22 @@ public class RepozytoriumHistoriiPlik : IRepozytoriumHistorii
 
             foreach (string linia in File.ReadAllLines(sciezka))
             {
-                WpisHistorii? wpis = JsonSerializer.Deserialize<WpisHistorii>(linia);
-                if (wpis != null)
+                if (linia.Trim() == "")
                 {
-                    wpisy.Add(wpis);
+                    continue;
+                }
+
+                try
+                {
+                    WpisHistorii? wpis = JsonSerializer.Deserialize<WpisHistorii>(linia);
+                    if (wpis != null)
+                    {
+                        wpisy.Add(wpis);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // Urwana linia (np. program przerwany w trakcie zapisu): pomijamy ją.
                 }
             }
         }
@@ -55,6 +68,6 @@ public class RepozytoriumHistoriiPlik : IRepozytoriumHistorii
 
     private string SciezkaPliku(DateTime dzien)
     {
-        return Path.Combine(_katalog, "historia-" + dzien.ToString("yyyy-MM-dd") + ".txt");
+        return Path.Combine(_katalog, "historia-" + dzien.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) + ".txt");
     }
 }

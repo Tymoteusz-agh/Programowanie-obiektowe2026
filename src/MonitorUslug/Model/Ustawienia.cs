@@ -1,6 +1,6 @@
 namespace MonitorUslug.Model;
 
-// Ustawienia z pliku appsettings.json (sekcje "Monitor" i "Ntfy").
+// Ustawienia z pliku appsettings.json (sekcja "Monitor").
 public class Ustawienia
 {
     public string PlikUslug { get; set; } = "uslugi.json";

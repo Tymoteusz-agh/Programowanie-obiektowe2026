@@ -27,6 +27,6 @@ public class Usluga
     // --- Wynik ostatniego sprawdzenia (nie ma go w pliku) ---
     public StanUslugi Stan { get; set; } = StanUslugi.Nieznany;
     public string Opis { get; set; } = "Jeszcze nie sprawdzono";
-    public DateTime OstatnieSprawdzenie { get; set; } = DateTime.MinValue;
+    public DateTime OstatnieSprawdzenie { get; set; } = DateTime.MinValue;   // czas UTC
     public long CzasOdpowiedziMs { get; set; }
 }

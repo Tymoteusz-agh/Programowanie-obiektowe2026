@@ -67,4 +67,8 @@ sprawdzanie portu na własnym komputerze, wczytanie `uslugi.json` i zapis do pli
 
 Sprawdzania certyfikatów TLS, protokołu statusu Minecrafta (serwer sprawdzamy jak zwykły port), dziennika
 zdarzeń (wystarcza historia), wykresu czasu odpowiedzi, statystyk tygodniowych (panel liczy dostępność
-z dzisiaj), usuwania starych plików historii i plików do Dockera.
+z dzisiaj), usuwania starych plików historii i plików do Dockera. Powiadomienie ntfy ma zawsze wysoki
+priorytet i nie obsługuje serwera ntfy z logowaniem (tokenu).
+
+Usługi są sprawdzane po kolei w jednej pętli, a nie każda w osobnej. Gdy któraś długo nie odpowiada
+(limit czasu i ponowienia), pozostałe zostaną sprawdzone kilka sekund później niż zwykle.

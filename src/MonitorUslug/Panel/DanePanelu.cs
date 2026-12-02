@@ -40,7 +40,7 @@ public class DanePanelu
             }
             else
             {
-                widok.OstatnieSprawdzenie = usluga.OstatnieSprawdzenie.ToString("HH:mm:ss");
+                widok.OstatnieSprawdzenie = CzasPolski.ZUtc(usluga.OstatnieSprawdzenie).ToString("HH:mm:ss");
                 widok.CzasOdpowiedzi = usluga.CzasOdpowiedziMs + " ms";
             }
 

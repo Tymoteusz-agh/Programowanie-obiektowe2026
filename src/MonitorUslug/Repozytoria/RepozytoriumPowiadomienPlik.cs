@@ -1,3 +1,5 @@
+using System.Globalization;
+
 namespace MonitorUslug.Repozytoria;
 
 // Wysłane powiadomienia w pliku tekstowym, jedna linia na wysyłkę: "2026-12-02;example-com;http-503".
@@ -38,6 +40,6 @@ public class RepozytoriumPowiadomienPlik : IRepozytoriumPowiadomien
 
     private static string Linia(string klucz, DateTime dzien)
     {
-        return dzien.ToString("yyyy-MM-dd") + ";" + klucz;
+        return dzien.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) + ";" + klucz;
     }
 }

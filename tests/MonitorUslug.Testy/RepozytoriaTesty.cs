@@ -50,6 +50,25 @@ public class RepozytoriaTesty
     }
 
     [Fact]
+    public void Historia_UrwanaIPustaLinia_SaPomijane()
+    {
+        string katalog = NowyKatalog();
+        RepozytoriumHistoriiPlik historia = new RepozytoriumHistoriiPlik(katalog);
+        WpisHistorii wpis = new WpisHistorii();
+        wpis.Czas = new DateTime(2026, 12, 2, 10, 0, 0);
+        wpis.IdUslugi = "strona";
+        historia.Dodaj(wpis);
+
+        // Tak wygląda plik, gdy program zostanie przerwany w trakcie zapisu.
+        File.AppendAllText(Path.Combine(katalog, "historia-2026-12-02.txt"), "\n{\"Czas\":\"2026-12-02T10:");
+
+        List<WpisHistorii> wpisy = historia.PobierzZDnia(new DateTime(2026, 12, 2));
+
+        Assert.Single(wpisy);
+        Directory.Delete(katalog, true);
+    }
+
+    [Fact]
     public void WyslanePowiadomienia_PamietaneWPliku()
     {
         string katalog = NowyKatalog();

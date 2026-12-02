@@ -24,20 +24,21 @@ public class PetlaMonitora : BackgroundService
         {
             foreach (Usluga usluga in _uslugi.PobierzWszystkie())
             {
-                if (CzyPoraSprawdzic(usluga))
+                if (CzyPoraSprawdzic(usluga, DateTime.UtcNow))
                 {
                     await SprawdzBezpiecznieAsync(usluga);
                 }
             }
 
-            await Task.Delay(1000);
+            await Task.Delay(1000, zatrzymanie);
         }
     }
 
-    private bool CzyPoraSprawdzic(Usluga usluga)
+    // Odstępy liczymy w czasie UTC, bo przy zmianie czasu letni/zimowy czas polski cofa się o godzinę.
+    public static bool CzyPoraSprawdzic(Usluga usluga, DateTime terazUtc)
     {
         DateTime nastepneSprawdzenie = usluga.OstatnieSprawdzenie.AddSeconds(usluga.CoIleSekund);
-        return CzasPolski.Teraz() >= nastepneSprawdzenie;
+        return terazUtc >= nastepneSprawdzenie;
     }
 
     // Błąd przy jednej usłudze nie może zatrzymać całej pętli.
@@ -49,7 +50,7 @@ public class PetlaMonitora : BackgroundService
         }
         catch (Exception ex)
         {
-            usluga.OstatnieSprawdzenie = CzasPolski.Teraz();
+            usluga.OstatnieSprawdzenie = DateTime.UtcNow;
             usluga.Opis = "Błąd monitora: " + ex.Message;
             Console.WriteLine("Błąd przy sprawdzaniu usługi " + usluga.Id + ": " + ex.Message);
         }
