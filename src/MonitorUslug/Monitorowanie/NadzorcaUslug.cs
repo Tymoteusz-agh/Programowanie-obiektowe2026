@@ -23,7 +23,24 @@ public class NadzorcaUslug
         _powiadamiacz = powiadamiacz;
     }
 
+    // Pętla w tle i przycisk "Sprawdź teraz" mogą wywołać sprawdzenie w tym samym momencie.
+    // Bez blokady oba widziałyby "jeszcze nie wysłano" i ten sam błąd poszedłby dwa razy tego samego dnia.
+    private readonly SemaphoreSlim _jednoNaraz = new SemaphoreSlim(1, 1);
+
     public async Task SprawdzAsync(Usluga usluga, DateTime terazUtc)
+    {
+        await _jednoNaraz.WaitAsync();
+        try
+        {
+            await SprawdzJednaAsync(usluga, terazUtc);
+        }
+        finally
+        {
+            _jednoNaraz.Release();
+        }
+    }
+
+    private async Task SprawdzJednaAsync(Usluga usluga, DateTime terazUtc)
     {
         DateTime teraz = CzasPolski.ZUtc(terazUtc);
 
@@ -80,6 +97,11 @@ public class NadzorcaUslug
         if (!wynik.Udane)
         {
             return StanUslugi.Awaria;
+        }
+
+        if (wynik.CzyOstrzezenie)
+        {
+            return StanUslugi.Ostrzezenie;
         }
 
         if (usluga.ProgWolnejMs > 0 && wynik.CzasMs > usluga.ProgWolnejMs)

@@ -31,19 +31,9 @@ public class DanePanelu
             widok.Stan = usluga.Stan.ToString();
             widok.NazwaStanu = NazwyStanow.Nazwa(usluga.Stan);
             widok.Opis = usluga.Opis;
-            widok.Dostepnosc = Dostepnosc(dzisiaj, usluga.Id);
-
-            if (usluga.OstatnieSprawdzenie == DateTime.MinValue)
-            {
-                widok.OstatnieSprawdzenie = "-";
-                widok.CzasOdpowiedzi = "-";
-            }
-            else
-            {
-                widok.OstatnieSprawdzenie = CzasPolski.ZUtc(usluga.OstatnieSprawdzenie).ToString("HH:mm:ss");
-                widok.CzasOdpowiedzi = usluga.CzasOdpowiedziMs + " ms";
-            }
-
+            widok.Dostepnosc = Dostepnosc.Policz(dzisiaj, usluga.Id);
+            widok.OstatnieSprawdzenie = OstatnieSprawdzenie(usluga);
+            widok.CzasOdpowiedzi = CzasOdpowiedzi(usluga);
             widoki.Add(widok);
         }
 
@@ -62,6 +52,26 @@ public class DanePanelu
         return OstatnieWpisy(20, true);
     }
 
+    public static string OstatnieSprawdzenie(Usluga usluga)
+    {
+        if (usluga.OstatnieSprawdzenie == DateTime.MinValue)
+        {
+            return "-";
+        }
+
+        return CzasPolski.ZUtc(usluga.OstatnieSprawdzenie).ToString("HH:mm:ss");
+    }
+
+    public static string CzasOdpowiedzi(Usluga usluga)
+    {
+        if (usluga.OstatnieSprawdzenie == DateTime.MinValue)
+        {
+            return "-";
+        }
+
+        return usluga.CzasOdpowiedziMs + " ms";
+    }
+
     private List<WidokWpisu> OstatnieWpisy(int ile, bool tylkoBledy)
     {
         List<WpisHistorii> wpisy = _historia.PobierzZDnia(CzasPolski.Teraz());
@@ -76,58 +86,20 @@ public class DanePanelu
                 continue;
             }
 
-            WidokWpisu widok = new WidokWpisu();
-            widok.Czas = wpis.Czas.ToString("HH:mm:ss");
-            widok.Usluga = NazwaUslugi(wpis.IdUslugi);
-            widok.Stan = wpis.Stan.ToString();
-            widok.NazwaStanu = NazwyStanow.Nazwa(wpis.Stan);
-            widok.CzasOdpowiedzi = wpis.CzasMs + " ms";
-            widok.Opis = wpis.Opis;
-            wynik.Add(widok);
+            wynik.Add(WidokWpisu.Utworz(wpis, NazwaUslugi(wpis.IdUslugi), "HH:mm:ss"));
         }
 
         return wynik;
     }
 
-    // Procent sprawdzeń, w których usługa działała (także wolno).
-    private static string Dostepnosc(List<WpisHistorii> wpisy, string idUslugi)
-    {
-        int wszystkie = 0;
-        int udane = 0;
-
-        foreach (WpisHistorii wpis in wpisy)
-        {
-            if (wpis.IdUslugi != idUslugi)
-            {
-                continue;
-            }
-
-            wszystkie++;
-            if (wpis.Stan == StanUslugi.Dziala || wpis.Stan == StanUslugi.Wolna)
-            {
-                udane++;
-            }
-        }
-
-        if (wszystkie == 0)
-        {
-            return "brak danych";
-        }
-
-        double procent = 100.0 * udane / wszystkie;
-        return procent.ToString("0.0") + "%";
-    }
-
     private string NazwaUslugi(string id)
     {
-        foreach (Usluga usluga in _uslugi.PobierzWszystkie())
+        Usluga? usluga = _uslugi.Znajdz(id);
+        if (usluga == null)
         {
-            if (usluga.Id == id)
-            {
-                return usluga.Nazwa;
-            }
+            return id;
         }
 
-        return id;
+        return usluga.Nazwa;
     }
 }

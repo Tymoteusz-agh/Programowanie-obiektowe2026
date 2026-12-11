@@ -8,12 +8,20 @@ public class Usluga
     public string Nazwa { get; set; } = "";
     public string Grupa { get; set; } = "";
 
-    // http, ping, tcp albo minecraft
+    // http, tresc, ochrona, certyfikat, ping, tcp albo minecraft
     public string Typ { get; set; } = "";
 
-    // Adres strony (http) albo nazwa komputera (ping, tcp, minecraft)
+    // Adres strony (http, tresc, ochrona) albo nazwa komputera (ping, tcp, minecraft, certyfikat)
     public string Adres { get; set; } = "";
     public int Port { get; set; }
+
+    // Typ "tresc": tekst, który musi być w odpowiedzi, albo pole JSON i jego oczekiwana wartość
+    public string OczekiwanyTekst { get; set; } = "";
+    public string PoleJson { get; set; } = "";
+    public string OczekiwanaWartosc { get; set; } = "";
+
+    // Typ "ochrona": początek adresu strony logowania, na którą musi przekierować strona bez logowania
+    public string AdresLogowania { get; set; } = "";
 
     public int CoIleSekund { get; set; } = 60;
     public int LimitCzasuMs { get; set; } = 5000;

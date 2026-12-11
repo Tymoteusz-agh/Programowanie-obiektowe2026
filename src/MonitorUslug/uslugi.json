@@ -1,17 +1,28 @@
-// Lista pilnowanych usług. Typ: http, ping, tcp albo minecraft (minecraft = sprawdzenie portu).
+// Lista pilnowanych usług do uruchomienia na własnym komputerze.
+// Typy: http, tresc, ochrona, certyfikat, ping, tcp, minecraft (opis pól w README).
 // Ostatni wpis to celowa awaria: na porcie 18197 nikt nie słucha.
 [
   { "id": "example-com", "nazwa": "example.com", "grupa": "Strony", "typ": "http",
     "adres": "https://example.com/", "coIleSekund": 30, "limitCzasuMs": 5000, "progWolnejMs": 2000, "ponowienia": 1 },
 
-  { "id": "panel", "nazwa": "Ten panel (port 18121)", "grupa": "Strony", "typ": "tcp",
+  { "id": "example-com-tresc", "nazwa": "example.com (treść)", "grupa": "Strony", "typ": "tresc",
+    "adres": "https://example.com/", "oczekiwanyTekst": "Example Domain", "coIleSekund": 60, "limitCzasuMs": 5000 },
+
+  { "id": "github-ochrona", "nazwa": "Ustawienia GitHuba wymagają logowania", "grupa": "Strony", "typ": "ochrona",
+    "adres": "https://github.com/settings/profile", "adresLogowania": "https://github.com/login",
+    "coIleSekund": 300, "limitCzasuMs": 8000 },
+
+  { "id": "example-com-cert", "nazwa": "Certyfikat example.com", "grupa": "Infrastruktura", "typ": "certyfikat",
+    "adres": "example.com", "coIleSekund": 3600, "limitCzasuMs": 5000, "ponowienia": 1 },
+
+  { "id": "panel", "nazwa": "Ten panel (port 18121)", "grupa": "Infrastruktura", "typ": "tcp",
     "adres": "127.0.0.1", "port": 18121, "coIleSekund": 15, "limitCzasuMs": 2000 },
 
   { "id": "localhost-ping", "nazwa": "Ping localhost", "grupa": "Infrastruktura", "typ": "ping",
     "adres": "127.0.0.1", "coIleSekund": 15, "limitCzasuMs": 2000 },
 
   { "id": "minecraft-hypixel", "nazwa": "Serwer Minecraft (mc.hypixel.net)", "grupa": "Gry", "typ": "minecraft",
-    "adres": "mc.hypixel.net", "port": 25565, "coIleSekund": 60, "limitCzasuMs": 5000, "ponowienia": 1 },
+    "adres": "mc.hypixel.net", "port": 25565, "coIleSekund": 120, "limitCzasuMs": 5000, "ponowienia": 1 },
 
   { "id": "zamkniety-port", "nazwa": "Zamknięty port (celowa awaria)", "grupa": "Infrastruktura", "typ": "tcp",
     "adres": "127.0.0.1", "port": 18197, "coIleSekund": 20, "limitCzasuMs": 2000 }

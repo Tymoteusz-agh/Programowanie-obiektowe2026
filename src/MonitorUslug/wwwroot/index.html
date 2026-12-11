@@ -5,33 +5,106 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Monitor usług</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="okno.css">
 </head>
 <body>
   <header>
-    <h1>Monitor usług</h1>
-    <p>Ostatnie odświeżenie: <span id="odswiezenie">-</span></p>
+    <div>
+      <h1>Monitor usług</h1>
+      <p class="szare">Ostatnie odświeżenie: <span id="odswiezenie">-</span></p>
+    </div>
+    <button type="button" id="przelacznik-trybu" class="przycisk">Tryb ciemny</button>
   </header>
 
   <p id="blad" hidden>Nie udało się pobrać danych z serwera</p>
 
+  <div class="pasek">
+    <div class="liczniki">
+      <span class="licznik Dziala"><b id="licznik-dziala">0</b> działa</span>
+      <span class="licznik Problem"><b id="licznik-problemy">0</b> z problemem</span>
+      <span class="licznik Nieznany"><b id="licznik-nieznane">0</b> nieznanych</span>
+    </div>
+    <label class="filtr">
+      <input type="checkbox" id="filtr-problemy"> Tylko problemy
+    </label>
+  </div>
+
   <section id="kafelki"></section>
 
   <h2>Ostatnie błędy</h2>
-  <table>
-    <thead>
-      <tr><th>Czas</th><th>Usługa</th><th>Stan</th><th>Opis</th></tr>
-    </thead>
-    <tbody id="tabela-bledy"></tbody>
-  </table>
+  <div class="przewijanie">
+    <table>
+      <thead>
+        <tr><th>Czas</th><th>Usługa</th><th>Stan</th><th>Opis</th></tr>
+      </thead>
+      <tbody id="tabela-bledy"></tbody>
+    </table>
+  </div>
 
   <h2>Historia sprawdzeń</h2>
-  <table>
-    <thead>
-      <tr><th>Czas</th><th>Usługa</th><th>Stan</th><th>Czas odpowiedzi</th><th>Opis</th></tr>
-    </thead>
-    <tbody id="tabela-historia"></tbody>
-  </table>
+  <div class="przewijanie">
+    <table>
+      <thead>
+        <tr><th>Czas</th><th>Usługa</th><th>Stan</th><th>Czas odpowiedzi</th><th>Opis</th></tr>
+      </thead>
+      <tbody id="tabela-historia"></tbody>
+    </table>
+  </div>
 
+  <!-- Okno ze szczegółami usługi, otwierane po kliknięciu w kafelek -->
+  <dialog id="okno" aria-labelledby="s-nazwa">
+    <div class="okno-tresc">
+      <div class="okno-gora">
+        <h2 id="s-nazwa">Wczytywanie…</h2>
+        <button type="button" id="s-zamknij" class="przycisk">Zamknij</button>
+      </div>
+      <p id="s-blad" class="komunikat" hidden></p>
+
+      <div id="s-zawartosc" hidden>
+        <p><span id="s-stan" class="stan"></span></p>
+        <p id="s-opis"></p>
+
+        <dl class="dane">
+          <dt>Adres</dt><dd id="s-adres"></dd>
+          <dt>Grupa</dt><dd id="s-grupa"></dd>
+          <dt>Typ</dt><dd id="s-typ"></dd>
+          <dt>Co ile sekund</dt><dd id="s-interwal"></dd>
+          <dt>Ostatnie sprawdzenie</dt><dd id="s-ostatnie"></dd>
+          <dt>Czas odpowiedzi</dt><dd id="s-czas"></dd>
+          <dt>Dostępność dziś</dt><dd id="s-dzis"></dd>
+          <dt>Dostępność 7 dni</dt><dd id="s-7dni"></dd>
+        </dl>
+
+        <h3>Czas odpowiedzi dzisiaj</h3>
+        <div id="s-wykres" class="wykres"></div>
+
+        <button type="button" id="s-sprawdz" class="przycisk glowny">Sprawdź teraz</button>
+
+        <h3>Ostatnie sprawdzenia</h3>
+        <div class="przewijanie">
+          <table>
+            <thead>
+              <tr><th>Czas</th><th>Stan</th><th>Czas odpowiedzi</th><th>Opis</th></tr>
+            </thead>
+            <tbody id="s-historia"></tbody>
+          </table>
+        </div>
+
+        <h3>Błędy z 7 dni</h3>
+        <div class="przewijanie">
+          <table>
+            <thead>
+              <tr><th>Czas</th><th>Stan</th><th>Opis</th></tr>
+            </thead>
+            <tbody id="s-bledy"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="wykres.js"></script>
+  <script src="szczegoly.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

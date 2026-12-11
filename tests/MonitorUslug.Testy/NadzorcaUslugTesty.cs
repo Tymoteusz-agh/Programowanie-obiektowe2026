@@ -66,6 +66,18 @@ public class NadzorcaUslugTesty
     }
 
     [Fact]
+    public async Task Ostrzezenie_StanOstrzezenie_IJednoPowiadomienieNaDzien()
+    {
+        UstawWynik(WynikSprawdzenia.Ostrzezenie("certyfikat-wygasa-wkrotce", "Certyfikat wygasa za 10 dni"));
+
+        await _nadzorca.SprawdzAsync(_usluga, _rano);
+        await _nadzorca.SprawdzAsync(_usluga, _rano.AddHours(1));
+
+        Assert.Equal(StanUslugi.Ostrzezenie, _usluga.Stan);
+        Assert.Single(_powiadamiacz.Wyslane);
+    }
+
+    [Fact]
     public async Task TenSamBladTegoSamegoDnia_TylkoJednoPowiadomienie()
     {
         UstawWynik(WynikSprawdzenia.Blad("http-503", "Kod 503"));

@@ -23,7 +23,10 @@ public class SprawdzaczeTesty
         Assert.IsType<SprawdzaczHttp>(fabryka.Utworz(UslugaTypu("http")));
         Assert.IsType<SprawdzaczPing>(fabryka.Utworz(UslugaTypu("ping")));
         Assert.IsType<SprawdzaczPortu>(fabryka.Utworz(UslugaTypu("tcp")));
-        Assert.IsType<SprawdzaczPortu>(fabryka.Utworz(UslugaTypu("minecraft")));
+        Assert.IsType<SprawdzaczMinecraft>(fabryka.Utworz(UslugaTypu("minecraft")));
+        Assert.IsType<SprawdzaczCertyfikatu>(fabryka.Utworz(UslugaTypu("certyfikat")));
+        Assert.IsType<SprawdzaczOchrony>(fabryka.Utworz(UslugaTypu("ochrona")));
+        Assert.IsType<SprawdzaczTresci>(fabryka.Utworz(UslugaTypu("tresc")));
     }
 
     [Fact]

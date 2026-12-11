@@ -30,9 +30,10 @@ else
 
 builder.Services.AddSingleton<NadzorcaUslug>();
 builder.Services.AddSingleton<DanePanelu>();
+builder.Services.AddSingleton<DaneSzczegolow>();
 builder.Services.AddHostedService<PetlaMonitora>();
 
-// 3. Aplikacja: strona panelu z folderu wwwroot i trzy adresy z danymi.
+// 3. Aplikacja: strona panelu z folderu wwwroot i adresy z danymi.
 WebApplication app = builder.Build();
 
 app.UseDefaultFiles();
@@ -41,5 +42,31 @@ app.UseStaticFiles();
 app.MapGet("/api/uslugi", (DanePanelu panel) => panel.PobierzUslugi());
 app.MapGet("/api/historia", (DanePanelu panel) => panel.PobierzHistorie());
 app.MapGet("/api/bledy", (DanePanelu panel) => panel.PobierzBledy());
+
+// Szczegóły jednej usługi (okno po kliknięciu kafelka).
+app.MapGet("/api/uslugi/{id}", (string id, DaneSzczegolow szczegoly) =>
+{
+    WidokSzczegolow? widok = szczegoly.Pobierz(id);
+    if (widok == null)
+    {
+        return Results.NotFound();
+    }
+
+    return Results.Ok(widok);
+});
+
+// Przycisk "Sprawdź teraz": sprawdza usługę od razu, poza kolejnością pętli.
+app.MapPost("/api/uslugi/{id}/sprawdz", async (string id, IRepozytoriumUslug uslugi, NadzorcaUslug nadzorca,
+    DaneSzczegolow szczegoly) =>
+{
+    Usluga? usluga = uslugi.Znajdz(id);
+    if (usluga == null)
+    {
+        return Results.NotFound();
+    }
+
+    await nadzorca.SprawdzAsync(usluga, DateTime.UtcNow);
+    return Results.Ok(szczegoly.Pobierz(id));
+});
 
 app.Run();

@@ -1,67 +1,234 @@
+/* Kolory jako zmienne, tryb ciemny podmienia je klasą "ciemny" na body */
+:root {
+  --tlo: #f3f5f8;
+  --karta: #ffffff;
+  --tekst: #1f2933;
+  --szary: #66707c;
+  --ramka: #dde2e8;
+  --akcent: #1565c0;
+  --cien: 0 1px 4px rgba(0, 0, 0, 0.15);
+  --dziala: #2e7d32;
+  --wolna: #f57c00;
+  --ostrzezenie: #fbc02d;
+  --awaria: #c62828;
+  --nieznany: #757575;
+  --na-kolorze: #ffffff;
+}
+
+body.ciemny {
+  color-scheme: dark;
+  --tlo: #12161c;
+  --karta: #1c222b;
+  --tekst: #e6e9ee;
+  --szary: #9aa5b1;
+  --ramka: #2f3844;
+  --akcent: #64b5f6;
+  --cien: 0 1px 4px rgba(0, 0, 0, 0.6);
+  --dziala: #4caf50;
+  --wolna: #ffa726;
+  --ostrzezenie: #ffd54f;
+  --awaria: #ef5350;
+  --nieznany: #9e9e9e;
+  --na-kolorze: #111111;
+}
+
+/* Kolor stanu: element z klasą stanu dostaje zmienną --kolor, dzieci ją dziedziczą */
+.Dziala { --kolor: var(--dziala); }
+.Wolna { --kolor: var(--wolna); --na-kolorze: #111111; }
+.Ostrzezenie { --kolor: var(--ostrzezenie); --na-kolorze: #111111; }
+.Awaria, .Problem { --kolor: var(--awaria); }
+.Nieznany { --kolor: var(--nieznany); }
+
+[hidden] {
+  display: none !important;
+}
+
 body {
-  font-family: Arial, sans-serif;
-  background: #f4f5f7;
-  color: #222;
-  max-width: 1000px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--tlo);
+  color: var(--tekst);
+  max-width: 1100px;
   margin: 0 auto;
   padding: 16px;
+  line-height: 1.4;
+}
+
+h1, h2, h3, p {
+  margin: 4px 0;
+}
+
+h2 {
+  margin-top: 28px;
+  margin-bottom: 10px;
+}
+
+.szare {
+  color: var(--szary);
+  font-size: 13px;
 }
 
 header {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 
-#blad {
-  background: #d32f2f;
-  color: white;
-  padding: 10px;
-  border-radius: 4px;
+/* przyciski */
+.przycisk {
+  font: inherit;
+  background: var(--karta);
+  color: var(--tekst);
+  border: 1px solid var(--ramka);
+  border-radius: 8px;
+  padding: 8px 14px;
+  cursor: pointer;
 }
 
-#kafelki {
+.przycisk:hover {
+  border-color: var(--akcent);
+}
+
+.przycisk.glowny {
+  background: var(--akcent);
+  color: var(--na-kolorze);
+  border-color: var(--akcent);
+  margin: 12px 0;
+}
+
+.przycisk:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* paski komunikatów o błędach */
+#blad, .komunikat {
+  background: var(--awaria);
+  color: var(--na-kolorze);
+  padding: 10px 12px;
+  border-radius: 8px;
+}
+
+/* pasek podsumowania i filtr */
+.pasek {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 16px 0;
+}
+
+.liczniki {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.licznik {
+  background: var(--karta);
+  border: 1px solid var(--ramka);
+  border-left: 5px solid var(--kolor);
+  border-radius: 8px;
+  padding: 6px 12px;
+  box-shadow: var(--cien);
+}
+
+.filtr {
+  cursor: pointer;
+  user-select: none;
+}
+
+/* kafelki pogrupowane według grup */
+.grupa-nazwa {
+  font-size: 18px;
+  margin: 20px 0 8px;
+}
+
+.siatka {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
   gap: 12px;
 }
 
 .kafel {
-  background: white;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: left;
+  font: inherit;
+  color: var(--tekst);
+  background: var(--karta);
+  border: 1px solid var(--ramka);
+  border-left: 6px solid var(--kolor);
+  border-radius: 10px;
   padding: 12px;
-  border-radius: 6px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  box-shadow: var(--cien);
+  cursor: pointer;
+  transition: transform 0.1s, box-shadow 0.1s;
 }
 
-.kafel h3, .kafel p {
-  margin: 4px 0;
+.kafel:hover, .kafel:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
 }
 
-.szare {
-  color: #777;
-  font-size: 13px;
+.kafel-gora {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
 }
 
-/* znaczek stanu, kolor zależy od klasy */
+.nazwa {
+  font-weight: bold;
+  font-size: 16px;
+  min-width: 0;
+  overflow-wrap: anywhere; /* długie adresy (np. *.sandbox...) łamią się zamiast wypychać znaczek stanu */
+}
+
+.kafel-gora .stan {
+  flex-shrink: 0;
+}
+
+/* znaczek stanu, kolor bierze ze zmiennej --kolor */
 .stan {
-  color: white;
-  padding: 2px 8px;
-  border-radius: 4px;
+  display: inline-block;
+  background: var(--kolor);
+  color: var(--na-kolorze);
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  white-space: nowrap;
 }
 
-.Dziala { background: #2e7d32; }
-.Wolna { background: #ef6c00; }
-.Awaria { background: #d32f2f; }
-.Nieznany { background: #888; }
+/* tabele */
+.przewijanie {
+  overflow-x: auto;
+  background: var(--karta);
+  border: 1px solid var(--ramka);
+  border-radius: 10px;
+  box-shadow: var(--cien);
+}
 
 table {
   width: 100%;
+  min-width: 480px;
   border-collapse: collapse;
-  background: white;
 }
 
 th, td {
   text-align: left;
-  padding: 6px 10px;
-  border-bottom: 1px solid #ddd;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--ramka);
+}
+
+th {
+  color: var(--szary);
+  font-size: 13px;
+}
+
+tr:last-child td {
+  border-bottom: none;
 }

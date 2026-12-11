@@ -1,0 +1,92 @@
+/* Okno szczegółów usługi i wykres (kolory ze zmiennych z style.css) */
+dialog {
+  width: min(760px, 94vw);
+  max-height: 90vh;
+  padding: 0;
+  border: none;
+  border-radius: 12px;
+  background: var(--tlo);
+  color: var(--tekst);
+}
+
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.okno-tresc {
+  padding: 16px;
+}
+
+.okno-gora {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.okno-gora h2 {
+  margin: 0;
+}
+
+dialog h3 {
+  margin-top: 20px;
+  margin-bottom: 8px;
+}
+
+.dane {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 4px 16px;
+  background: var(--karta);
+  border: 1px solid var(--ramka);
+  border-radius: 10px;
+  padding: 12px;
+  margin: 12px 0;
+}
+
+.dane dt {
+  color: var(--szary);
+}
+
+.dane dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* wykres SVG, kolory z CSS, żeby działały w obu trybach */
+.wykres {
+  background: var(--karta);
+  border: 1px solid var(--ramka);
+  border-radius: 10px;
+  padding: 8px;
+}
+
+.wykres svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.siatka-wykresu { stroke: var(--ramka); stroke-width: 1; }
+.podpis { fill: var(--szary); font-size: 12px; }
+.linia { fill: none; stroke: var(--akcent); stroke-width: 2; }
+.kropka { fill: var(--kolor, var(--nieznany)); stroke: var(--karta); stroke-width: 1; }
+
+/* telefon: jedna kolumna */
+@media (max-width: 600px) {
+  body {
+    padding: 10px;
+  }
+
+  .siatka {
+    grid-template-columns: 1fr;
+  }
+
+  .dane {
+    grid-template-columns: 1fr;
+  }
+
+  .dane dd {
+    margin-bottom: 6px;
+  }
+}

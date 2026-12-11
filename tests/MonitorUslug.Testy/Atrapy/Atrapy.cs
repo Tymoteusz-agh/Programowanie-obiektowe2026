@@ -38,7 +38,39 @@ public class HistoriaWPamieci : IRepozytoriumHistorii
 
     public List<WpisHistorii> PobierzZDnia(DateTime dzien)
     {
-        return Wpisy;
+        List<WpisHistorii> zDnia = new List<WpisHistorii>();
+        foreach (WpisHistorii wpis in Wpisy)
+        {
+            if (wpis.Czas.Date == dzien.Date)
+            {
+                zDnia.Add(wpis);
+            }
+        }
+
+        return zDnia;
+    }
+}
+
+public class UslugiWPamieci : IRepozytoriumUslug
+{
+    public List<Usluga> Uslugi { get; } = new List<Usluga>();
+
+    public List<Usluga> PobierzWszystkie()
+    {
+        return Uslugi;
+    }
+
+    public Usluga? Znajdz(string id)
+    {
+        foreach (Usluga usluga in Uslugi)
+        {
+            if (usluga.Id == id)
+            {
+                return usluga;
+            }
+        }
+
+        return null;
     }
 }
 

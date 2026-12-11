@@ -12,3 +12,6 @@ dane/
 
 # Sekrety: tajny temat ntfy
 .env
+
+# Lista usług serwera (adresy sieci domowej) leży tylko na serwerze, obok docker-compose.yml
+/uslugi.json

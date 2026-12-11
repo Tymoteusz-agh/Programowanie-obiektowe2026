@@ -13,6 +13,8 @@ public static class NazwyStanow
                 return "wolna";
             case StanUslugi.Awaria:
                 return "awaria";
+            case StanUslugi.Ostrzezenie:
+                return "ostrzeżenie";
             default:
                 return "nieznany";
         }

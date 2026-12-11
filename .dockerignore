@@ -1,0 +1,9 @@
+**/bin/
+**/obj/
+**/dane/
+.git/
+.vs/
+.vscode/
+.env
+tests/
+docs/

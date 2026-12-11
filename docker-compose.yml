@@ -1,0 +1,52 @@
+# Monitor usług (wersja prosta) w kontenerze. Uruchomienie: docker compose up -d --build
+name: monitor-prosty
+
+services:
+  monitor:
+    build: .
+    image: monitor-prosty:latest
+    container_name: monitor-prosty
+    restart: unless-stopped
+
+    # Sieć serwera: monitor widzi usługi na 127.0.0.1 i sieć domową tak jak sam serwer.
+    # Panel słucha tylko na 127.0.0.1:18121 (adres z appsettings.json), na świat wystawia go serwer WWW
+    # z logowaniem przed nim.
+    network_mode: host
+    environment:
+      Monitor__PlikUslug: /app/konfiguracja/uslugi.json
+
+    # Tajny temat ntfy (Monitor__NtfyTemat) tylko w pliku .env obok tego pliku, nigdy w repozytorium.
+    env_file:
+      - path: .env
+        required: false
+
+    volumes:
+      - dane:/data
+      # Lista usług z dysku serwera (bez przebudowy obrazu). Gdy pliku nie ma, compose zgłosi błąd.
+      - type: bind
+        source: ./uslugi.json
+        target: /app/konfiguracja/uslugi.json
+        read_only: true
+        bind:
+          create_host_path: false
+
+    # Bezpieczeństwo: zabieramy wszystkie uprawnienia poza NET_RAW potrzebnym do pingu.
+    cap_drop: [ALL]
+    cap_add: [NET_RAW]
+    read_only: true
+    tmpfs:
+      - /tmp
+
+    # Twarde limity, żeby monitor nie zabrał zasobów innym usługom.
+    cpus: 0.5
+    mem_limit: 256m
+    pids_limit: 100
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  dane:

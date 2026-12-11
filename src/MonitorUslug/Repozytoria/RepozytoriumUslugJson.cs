@@ -29,4 +29,17 @@ public class RepozytoriumUslugJson : IRepozytoriumUslug
     {
         return _uslugi;
     }
+
+    public Usluga? Znajdz(string id)
+    {
+        foreach (Usluga usluga in _uslugi)
+        {
+            if (usluga.Id == id)
+            {
+                return usluga;
+            }
+        }
+
+        return null;
+    }
 }
