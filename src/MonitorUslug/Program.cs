@@ -16,6 +16,7 @@ builder.Services.AddSingleton(ustawienia);
 builder.Services.AddSingleton<IRepozytoriumUslug>(new RepozytoriumUslugJson(ustawienia.PlikUslug));
 builder.Services.AddSingleton<IRepozytoriumHistorii>(new RepozytoriumHistoriiPlik(ustawienia.KatalogDanych));
 builder.Services.AddSingleton<IRepozytoriumPowiadomien>(new RepozytoriumPowiadomienPlik(ustawienia.KatalogDanych));
+builder.Services.AddSingleton<IOdczytMqtt>(new OdczytMqtt(ustawienia.MqttUzytkownik, ustawienia.MqttHaslo));
 builder.Services.AddSingleton<IFabrykaSprawdzaczy, FabrykaSprawdzaczy>();
 
 // Bez tematu ntfy powiadomienia idą tylko do konsoli (nic nie trafia na telefon).

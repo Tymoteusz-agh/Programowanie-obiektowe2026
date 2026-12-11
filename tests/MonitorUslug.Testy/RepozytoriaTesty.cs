@@ -1,6 +1,7 @@
 using MonitorUslug.Model;
 using MonitorUslug.Repozytoria;
 using MonitorUslug.Sprawdzacze;
+using MonitorUslug.Testy.Atrapy;
 
 namespace MonitorUslug.Testy;
 
@@ -19,7 +20,7 @@ public class RepozytoriaTesty
         List<Usluga> uslugi = repozytorium.PobierzWszystkie();
 
         Assert.NotEmpty(uslugi);
-        FabrykaSprawdzaczy fabryka = new FabrykaSprawdzaczy();
+        FabrykaSprawdzaczy fabryka = new FabrykaSprawdzaczy(new SztucznyOdczytMqtt());
         foreach (Usluga usluga in uslugi)
         {
             Assert.NotEqual("", usluga.Id);

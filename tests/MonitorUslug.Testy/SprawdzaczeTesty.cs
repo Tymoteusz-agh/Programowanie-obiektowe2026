@@ -2,6 +2,7 @@ using System.Net;
 using System.Net.Sockets;
 using MonitorUslug.Model;
 using MonitorUslug.Sprawdzacze;
+using MonitorUslug.Testy.Atrapy;
 
 namespace MonitorUslug.Testy;
 
@@ -18,9 +19,11 @@ public class SprawdzaczeTesty
     [Fact]
     public void Fabryka_TworzySprawdzaczPasujacyDoTypu()
     {
-        FabrykaSprawdzaczy fabryka = new FabrykaSprawdzaczy();
+        FabrykaSprawdzaczy fabryka = new FabrykaSprawdzaczy(new SztucznyOdczytMqtt());
 
         Assert.IsType<SprawdzaczHttp>(fabryka.Utworz(UslugaTypu("http")));
+        Assert.IsType<SprawdzaczRadiaDomowego>(fabryka.Utworz(UslugaTypu("brama-radio-domowe")));
+        Assert.IsType<SprawdzaczLacznosciBramy>(fabryka.Utworz(UslugaTypu("brama-lacznosc")));
         Assert.IsType<SprawdzaczPing>(fabryka.Utworz(UslugaTypu("ping")));
         Assert.IsType<SprawdzaczPortu>(fabryka.Utworz(UslugaTypu("tcp")));
         Assert.IsType<SprawdzaczMinecraft>(fabryka.Utworz(UslugaTypu("minecraft")));
@@ -32,7 +35,7 @@ public class SprawdzaczeTesty
     [Fact]
     public void Fabryka_NieznanyTyp_RzucaWyjatek()
     {
-        FabrykaSprawdzaczy fabryka = new FabrykaSprawdzaczy();
+        FabrykaSprawdzaczy fabryka = new FabrykaSprawdzaczy(new SztucznyOdczytMqtt());
 
         Assert.Throws<ArgumentException>(() => fabryka.Utworz(UslugaTypu("ftp")));
     }

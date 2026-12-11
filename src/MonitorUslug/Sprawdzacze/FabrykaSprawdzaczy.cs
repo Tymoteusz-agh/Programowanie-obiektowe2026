@@ -10,6 +10,14 @@ public class FabrykaSprawdzaczy : IFabrykaSprawdzaczy
     private readonly HttpClient _klientHttp = NowyKlient(true);
     private readonly HttpClient _klientBezPrzekierowan = NowyKlient(false);
 
+    // Odczyt z serwera MQTT dla sprawdzeń Bramy (w testach atrapa).
+    private readonly IOdczytMqtt _odczytMqtt;
+
+    public FabrykaSprawdzaczy(IOdczytMqtt odczytMqtt)
+    {
+        _odczytMqtt = odczytMqtt;
+    }
+
     public ISprawdzacz Utworz(Usluga usluga)
     {
         switch (usluga.Typ)
@@ -28,6 +36,10 @@ public class FabrykaSprawdzaczy : IFabrykaSprawdzaczy
                 return new SprawdzaczPortu(usluga);
             case "minecraft":
                 return new SprawdzaczMinecraft(usluga);
+            case "brama-radio-domowe":
+                return new SprawdzaczRadiaDomowego(usluga, _odczytMqtt);
+            case "brama-lacznosc":
+                return new SprawdzaczLacznosciBramy(usluga, _odczytMqtt);
             default:
                 throw new ArgumentException("Nieznany typ usługi '" + usluga.Typ + "' w usłudze " + usluga.Id);
         }

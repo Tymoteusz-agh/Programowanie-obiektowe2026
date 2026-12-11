@@ -6,7 +6,7 @@ zapisuje wyniki do historii, pokazuje je na stronie WWW i wysyła powiadomienie 
 
 Nie sprawdzamy tylko, czy usługa "stoi". Monitor umie też zajrzeć głębiej: czy certyfikat HTTPS niedługo
 nie wygaśnie, czy prywatna strona jest naprawdę schowana za logowaniem, czy usługa zwraca to, co powinna,
-i jaką wersję oraz ilu graczy ma serwer Minecraft.
+jaką wersję oraz ilu graczy ma serwer Minecraft i czy działa radiowe sterowanie bramą (projekt Brama).
 
 ![Panel monitora](docs/zrzut-panelu.png)
 
@@ -46,6 +46,8 @@ Pole `typ` w `uslugi.json` wybiera sprawdzacz. Wspólne pola: `id`, `nazwa`, `gr
 | `minecraft` | protokół statusu Minecrafta (ten sam, co lista serwerów w grze): wersja, gracze online i opis serwera | (`port`, domyślnie 25565) |
 | `ping` | komputer odpowiada na ping | |
 | `tcp` | port przyjmuje połączenia | `port` |
+| `brama-radio-domowe` | radio domowe Bramy jest połączone z serwerem MQTT (opis: jak długo działa bez restartu) | `adres` i `port` serwera MQTT (domyślnie 8883) |
+| `brama-lacznosc` | radio domowe ma łączność z radiem przy bramie: w ciągu 11 s przyszła świeża diagnostyka od bramy (opis: siła sygnału i SNR; słaby sygnał = ostrzeżenie) | `adres` i `port` serwera MQTT |
 
 Przykład:
 
@@ -54,6 +56,31 @@ Przykład:
   "adres": "http://127.0.0.1:8790/healthz", "poleJson": "ok", "oczekiwanaWartosc": "true",
   "coIleSekund": 60, "limitCzasuMs": 5000 }
 ```
+
+### Projekt Brama
+
+Brama to osobny projekt: bramą steruje się z telefonu, a polecenia idą przez serwer MQTT do **radia domowego**,
+które przez radio LoRa rozmawia z **radiem przy bramie**. Radio domowe samo nadaje swój stan w tematach MQTT,
+więc monitor tylko ich słucha (`OdczytMqtt`):
+
+- `brama/online` – `online`, `brama-niedostepna` (radio przy bramie nie odpowiada) albo `offline`
+  (radio domowe zniknęło z serwera; wpisuje to sam serwer),
+- `brama/diag` – co 5 sekund diagnostyka od bramy, np. `rssi=-100 snr=8.8 seq=72.172497 domup=907451s`.
+
+Serwer pamięta ostatnią wiadomość z każdego tematu i oddaje ją od razu po zapisaniu się. Taka zapamiętana
+diagnostyka może być stara, dlatego o łączności świadczy dopiero **nowa** wiadomość, która przyjdzie w trakcie
+nasłuchu. Monitor niczego nie wysyła (nie zna nawet tematu poleceń), a identyfikator klienta jest losowy,
+żeby nie wyrzucić z serwera urządzeń Bramy. Login i hasło do serwera MQTT podaje się w zmiennych
+`Monitor__MqttUzytkownik` i `Monitor__MqttHaslo` (nie ma ich w repozytorium).
+
+```json
+{ "id": "brama-lacznosc", "nazwa": "Brama: łączność radia domowego z radiem przy bramie", "grupa": "Brama",
+  "typ": "brama-lacznosc", "adres": "serwer-mqtt.example.com", "port": 8883, "coIleSekund": 120, "limitCzasuMs": 20000 }
+```
+
+`limitCzasuMs` musi być o co najmniej 2 s dłuższy niż nasłuch (3 s dla radia domowego, 11 s dla łączności);
+za mały limit monitor zgłasza jako błąd konfiguracji `brama-zly-limit`. Połączenie z serwerem MQTT jest
+szyfrowane i sprawdza certyfikat serwera.
 
 Stany usługi: **działa**, **wolna** (za długa odpowiedź), **ostrzeżenie** (działa, ale coś wymaga uwagi,
 np. certyfikat wkrótce wygaśnie) i **awaria**. Do dostępności liczą się działa, wolna i ostrzeżenie.
@@ -92,7 +119,7 @@ Adresy z danymi:
 | Folder | Co jest w środku |
 |---|---|
 | `Model` | proste klasy z danymi: usługa, wynik sprawdzenia, wpis historii, ustawienia |
-| `Sprawdzacze` | interfejs, klasa bazowa, siedem sprawdzaczy, protokół Minecrafta i fabryka |
+| `Sprawdzacze` | interfejsy, klasy bazowe, dziewięć sprawdzaczy, protokół Minecrafta, odczyt MQTT i fabryka |
 | `Repozytoria` | odczyt usług z JSON, historia w plikach, zapamiętane powiadomienia |
 | `Powiadomienia` | wysyłka do ntfy albo do konsoli |
 | `Monitorowanie` | pętla w tle i jedno sprawdzenie usługi |
@@ -104,7 +131,8 @@ Adresy z danymi:
 - **Interfejsy i abstrakcja**: `ISprawdzacz`, `IPowiadamiacz` i repozytoria to interfejsy, więc reszta programu nie zależy od konkretnych klas.
 - **Dziedziczenie i metoda szablonowa**: `SprawdzaczBazowy` mierzy czas, pilnuje limitu i ponowień, a klasy pochodne piszą tylko samo zapytanie. Nowe sprawdzenie to nowa klasa pochodna.
 - **Fabryka**: `FabrykaSprawdzaczy` zwykłym `switch` zamienia pole `typ` z pliku na odpowiedni sprawdzacz.
-- **Adapter**: `PowiadamiaczNtfy` tłumaczy nasze powiadomienie na format usługi ntfy.
+- **Adapter**: `PowiadamiaczNtfy` tłumaczy nasze powiadomienie na format usługi ntfy, a `OdczytMqtt` ukrywa bibliotekę MQTTnet za interfejsem `IOdczytMqtt` (w testach atrapa zamiast serwera).
+- **Dwa poziomy dziedziczenia**: `SprawdzaczBramyBazowy` (pochodna `SprawdzaczBazowy`) zbiera wiadomości z MQTT, a `SprawdzaczRadiaDomowego` i `SprawdzaczLacznosciBramy` tylko je oceniają.
 - **Repozytorium**: `RepozytoriumUslugJson`, `RepozytoriumHistoriiPlik` i `RepozytoriumPowiadomienPlik` ukrywają, że dane leżą w plikach.
 - **Wstrzykiwanie zależności**: w `Program.cs` rejestrujemy klasy, a one dostają zależności przez konstruktor; w testach podajemy atrapy.
 - **Konfiguracja z pliku**: ustawienia w `appsettings.json`, lista usług w `uslugi.json`.
@@ -116,19 +144,20 @@ Adresy z danymi:
 czasu polskiego), brak powiadomienia "znów działa", ponowną próbę po nieudanej wysyłce, stan ostrzeżenia,
 fabrykę, sprawdzanie portu na własnym komputerze, ocenę certyfikatu (dni, wygaśnięcie, zła domena), ochronę
 (przekierowanie do logowania, treść bez logowania), treść i pola JSON, protokół Minecrafta (liczby VarInt,
-pakiety, odczyt odpowiedzi i statusu), dostępność z 7 dni i dane wykresu, wczytanie `uslugi.json` i zapis do plików.
+pakiety, odczyt odpowiedzi i statusu), stan Bramy na przykładowych wiadomościach (radio rozłączone, brama
+niedostępna, tylko stara diagnostyka, stojący licznik, słaby sygnał, brak hasła), dostępność z 7 dni i dane wykresu, wczytanie `uslugi.json` i zapis do plików.
 
 ## Wdrożenie na serwerze (Docker)
 
 Monitor działa na naszym serwerze w kontenerze (`Dockerfile`, `docker-compose.yml`). Kontener korzysta
 z sieci serwera, a panel słucha tylko na `127.0.0.1:18121`. Na świat wystawia go serwer WWW serwera
-pod osobnym adresem, **wyłącznie po zalogowaniu** przez Authentika: bez logowania każda strona panelu
-przekierowuje na stronę logowania (sprawdza to sam monitor sprawdzeniem typu `ochrona`).
+pod adresem <https://monitor.sandbox.gizanet.dedyn.io>, **wyłącznie po zalogowaniu** przez Authentika: bez
+logowania każda strona panelu przekierowuje na stronę logowania (sprawdza to sam monitor sprawdzeniem typu `ochrona`).
 
 ```bash
 # w folderze usługi na serwerze, obok docker-compose.yml:
 #   uslugi.json - lista usług serwera (nie ma jej w repozytorium, bo zawiera adresy sieci domowej)
-#   .env        - opcjonalnie Monitor__NtfyTemat=... (tajny temat, też poza repozytorium)
+#   .env        - Monitor__NtfyTemat=..., Monitor__MqttUzytkownik=..., Monitor__MqttHaslo=... (poza repozytorium)
 docker compose up -d --build
 docker compose logs -f
 ```

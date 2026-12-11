@@ -27,6 +27,20 @@ public class SztucznaFabryka : IFabrykaSprawdzaczy
     }
 }
 
+// Serwer MQTT na niby: oddaje wiadomości ustawione w teście i zapamiętuje, o co go pytano.
+public class SztucznyOdczytMqtt : IOdczytMqtt
+{
+    public List<WiadomoscMqtt> Wiadomosci { get; } = new List<WiadomoscMqtt>();
+    public List<string> PytanoOTematy { get; } = new List<string>();
+
+    public Task<List<WiadomoscMqtt>> OdczytajAsync(string serwer, int port, List<string> tematy, int czasNasluchuMs,
+        CancellationToken limitCzasu)
+    {
+        PytanoOTematy.AddRange(tematy);
+        return Task.FromResult(new List<WiadomoscMqtt>(Wiadomosci));
+    }
+}
+
 public class HistoriaWPamieci : IRepozytoriumHistorii
 {
     public List<WpisHistorii> Wpisy { get; } = new List<WpisHistorii>();

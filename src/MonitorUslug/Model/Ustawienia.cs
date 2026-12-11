@@ -11,4 +11,8 @@ public class Ustawienia
     // Temat ntfy działa jak hasło, dlatego podaje się go w zmiennej środowiskowej Monitor__NtfyTemat.
     // Pusty temat = powiadomienia tylko w konsoli.
     public string NtfyTemat { get; set; } = "";
+
+    // Login i hasło do serwera MQTT projektu Brama, tylko w zmiennych Monitor__MqttUzytkownik i Monitor__MqttHaslo.
+    public string MqttUzytkownik { get; set; } = "";
+    public string MqttHaslo { get; set; } = "";
 }

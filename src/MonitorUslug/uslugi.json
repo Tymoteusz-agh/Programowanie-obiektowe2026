@@ -1,5 +1,6 @@
 // Lista pilnowanych usług do uruchomienia na własnym komputerze.
-// Typy: http, tresc, ochrona, certyfikat, ping, tcp, minecraft (opis pól w README).
+// Typy: http, tresc, ochrona, certyfikat, ping, tcp, minecraft, brama-radio-domowe, brama-lacznosc (opis pól w README;
+// sprawdzenia Bramy potrzebują serwera MQTT i hasła, więc w tym przykładzie ich nie ma).
 // Ostatni wpis to celowa awaria: na porcie 18197 nikt nie słucha.
 [
   { "id": "example-com", "nazwa": "example.com", "grupa": "Strony", "typ": "http",

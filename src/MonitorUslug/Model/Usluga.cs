@@ -8,10 +8,10 @@ public class Usluga
     public string Nazwa { get; set; } = "";
     public string Grupa { get; set; } = "";
 
-    // http, tresc, ochrona, certyfikat, ping, tcp albo minecraft
+    // http, tresc, ochrona, certyfikat, ping, tcp, minecraft, brama-radio-domowe albo brama-lacznosc
     public string Typ { get; set; } = "";
 
-    // Adres strony (http, tresc, ochrona) albo nazwa komputera (ping, tcp, minecraft, certyfikat)
+    // Adres strony (http, tresc, ochrona) albo nazwa komputera (ping, tcp, minecraft, certyfikat, serwer MQTT Bramy)
     public string Adres { get; set; } = "";
     public int Port { get; set; }
 
