@@ -62,7 +62,7 @@ public class SprawdzaczMinecraft : SprawdzaczBazowy
                 return WynikSprawdzenia.Sukces(opis);
             }
         }
-        catch (Exception ex) when (ex is JsonException || ex is KeyNotFoundException || ex is InvalidOperationException)
+        catch (Exception ex) when (ex is JsonException || ex is KeyNotFoundException || ex is InvalidOperationException || ex is FormatException)
         {
             // Zły JSON, brak pola albo pole innego typu niż oczekiwany
             return WynikSprawdzenia.Blad("minecraft-zla-odpowiedz", "Niepoprawna odpowiedź serwera: " + ex.Message);

@@ -39,6 +39,11 @@ public class SprawdzaczTresci : SprawdzaczBazowy
 
         if (Usluga.PoleJson == "")
         {
+            if (Usluga.OczekiwanaWartosc != "")
+            {
+                // np. literówka w nazwie "poleJson": bez tego sprawdzenie zawsze świeciłoby na zielono
+                return WynikSprawdzenia.Blad("tresc-zla-konfiguracja", "Podano oczekiwaną wartość, ale brak pola JSON");
+            }
             if (Usluga.OczekiwanyTekst == "")
             {
                 return WynikSprawdzenia.Sukces("Strona odpowiada (nie podano tekstu ani pola JSON do sprawdzenia)");

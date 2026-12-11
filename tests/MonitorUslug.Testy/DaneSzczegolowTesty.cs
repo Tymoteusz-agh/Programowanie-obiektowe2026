@@ -41,12 +41,13 @@ public class DaneSzczegolowTesty
     [Fact]
     public void Dostepnosc_DzisIZSiedmiuDni()
     {
-        // Dzisiaj: 1 z 2 udane. Trzy dni temu: 2 udane. Osiem dni temu: awaria, która nie wchodzi do 7 dni.
+        // Dzisiaj: 1 z 2 udane. Sześć dni temu (ostatni dzień z 7): 2 udane.
+        // Siedem dni temu: awaria, która już nie wchodzi do 7 dni.
         DodajWpis(_dzisiaj.AddHours(10), StanUslugi.Dziala, 100);
         DodajWpis(_dzisiaj.AddHours(11), StanUslugi.Awaria, 0);
-        DodajWpis(_dzisiaj.AddDays(-3).AddHours(10), StanUslugi.Ostrzezenie, 100);
-        DodajWpis(_dzisiaj.AddDays(-3).AddHours(11), StanUslugi.Dziala, 100);
-        DodajWpis(_dzisiaj.AddDays(-8).AddHours(10), StanUslugi.Awaria, 0);
+        DodajWpis(_dzisiaj.AddDays(-6).AddHours(10), StanUslugi.Ostrzezenie, 100);
+        DodajWpis(_dzisiaj.AddDays(-6).AddHours(11), StanUslugi.Dziala, 100);
+        DodajWpis(_dzisiaj.AddDays(-7).AddHours(10), StanUslugi.Awaria, 0);
 
         WidokSzczegolow? widok = _dane.Pobierz("strona", _dzisiaj);
 

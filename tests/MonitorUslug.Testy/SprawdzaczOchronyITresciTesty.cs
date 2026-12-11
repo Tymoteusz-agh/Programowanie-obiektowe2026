@@ -88,4 +88,13 @@ public class SprawdzaczOchronyITresciTesty
         Assert.Equal("tresc-brak-pola", Tresc("", "ok", "true").OcenTresc("{\"inne\":1}").KodBledu);
         Assert.Equal("tresc-zly-json", Tresc("", "ok", "true").OcenTresc("<html>").KodBledu);
     }
+
+    [Fact]
+    public void Tresc_WartoscBezPolaJson_BladKonfiguracji()
+    {
+        WynikSprawdzenia wynik = Tresc("", "", "true").OcenTresc("{\"ok\":true}");
+
+        Assert.False(wynik.Udane);
+        Assert.Equal("tresc-zla-konfiguracja", wynik.KodBledu);
+    }
 }

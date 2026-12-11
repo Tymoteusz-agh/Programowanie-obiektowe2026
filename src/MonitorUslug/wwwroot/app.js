@@ -131,7 +131,13 @@ function pokazKafelki() {
   }
 
   if (grupy.length == 0) {
-    var komunikat = tylkoProblemy && ostatnieUslugi.length > 0 ? "Brak problemów, wszystko działa" : "Brak usług do pokazania";
+    var komunikat = "Brak usług do pokazania";
+    if (tylkoProblemy && ostatnieUslugi.length > 0) {
+      // usługi jeszcze niesprawdzone nie są problemem, ale nie wiemy też, czy działają
+      komunikat = document.getElementById("licznik-nieznane").textContent == "0"
+        ? "Brak problemów, wszystko działa"
+        : "Brak problemów wśród sprawdzonych usług";
+    }
     dodaj(miejsce, "p", komunikat, "szare");
     return;
   }
