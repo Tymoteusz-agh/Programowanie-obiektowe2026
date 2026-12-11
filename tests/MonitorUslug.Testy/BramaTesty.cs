@@ -56,9 +56,14 @@ public class BramaTesty
     public void RadioDomowe_GdyBramaNieOdpowiada_RadioDomoweDalejDziala()
     {
         Nadano("brama/online", "brama-niedostepna", true);
+        Nadano("brama/diag", Diagnostyka, true);
         SprawdzaczRadiaDomowego sprawdzacz = new SprawdzaczRadiaDomowego(UslugaBramy("brama-radio-domowe"), _mqtt);
 
-        Assert.True(sprawdzacz.Ocen(_mqtt.Wiadomosci).Udane);
+        WynikSprawdzenia wynik = sprawdzacz.Ocen(_mqtt.Wiadomosci);
+
+        // Diagnostyka może być stara, bo brama nie odpowiada, więc nie podajemy czasu działania.
+        Assert.True(wynik.Udane);
+        Assert.DoesNotContain("bez restartu", wynik.Opis);
     }
 
     [Fact]
