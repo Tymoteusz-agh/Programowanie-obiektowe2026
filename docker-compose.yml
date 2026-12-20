@@ -6,7 +6,7 @@ services:
     build: .
     image: monitor-prosty:latest
     container_name: monitor-prosty
-    restart: unless-stopped
+    restart: always
 
     # Sieć serwera: monitor widzi usługi na 127.0.0.1 i sieć domową tak jak sam serwer.
     # Panel słucha tylko na 127.0.0.1:18121 (adres z appsettings.json), na świat wystawia go serwer WWW
